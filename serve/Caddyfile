@@ -8,6 +8,7 @@
 	@invite path_regexp invite ^/invite/([^/]+)
 	handle @invite {
 		root * /app/serve
+		header Cache-Control "no-cache"
 		rewrite * /invite.html
 		templates
 		file_server
@@ -17,6 +18,7 @@
 	@invite_event path_regexp invite_event ^/event/2026spring-invite/([^/]+)
 	handle @invite_event {
 		root * /app/serve
+		header Cache-Control "no-cache"
 		rewrite * /invite-event.html
 		templates
 		file_server
@@ -40,9 +42,33 @@
 		}
 	}
 
+	# 빌드 결과물: 파일명에 해시가 있어 내용이 바뀌지 않으므로 1년간 캐시
+	# 없는 파일은 index.html 대신 404로 응답해 HTML이 JS로 캐시되지 않게 함
+	handle /assets/* {
+		root * /app/build
+		@exists file
+		@missing not file
+		header @exists Cache-Control "public, max-age=31536000, immutable"
+		header @missing Cache-Control "no-store"
+		file_server
+	}
+
 	# SPA
 	handle {
 		root * /app/build
+
+		# 아이콘 등 이름이 고정된 이미지는 하루, 나머지(HTML, env.js 등)는 매번 재검증
+		@static {
+			path *.png *.ico *.svg
+			file
+		}
+		@dynamic not {
+			path *.png *.ico *.svg
+			file
+		}
+		header @static Cache-Control "public, max-age=86400"
+		header @dynamic Cache-Control "no-cache"
+
 		try_files {path} {path}/ /index.html
 		file_server
 	}

@@ -16,6 +16,10 @@ import "./index.css";
 
 import { RecoilRoot } from "recoil";
 
+import registerPreloadErrorHandler from "@/tools/preloadError";
+
+registerPreloadErrorHandler();
+
 const App = () => (
   <CookiesProvider>
     <RecoilRoot>
