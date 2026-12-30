@@ -53,6 +53,7 @@ declare global {
   };
 
   interface Window {
+    taxiFlutterReady?: boolean;
     flutter_inappwebview: {
       callHandler: (name: string, ...args: any[]) => Promise<any>;
     };

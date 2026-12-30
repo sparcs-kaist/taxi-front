@@ -38,13 +38,13 @@ export default () => {
       listner: (event: any) => void;
     }> = [];
 
-    // Flutter에서 webview가 준비되었을 때, 호출됩니다.
+    const handleFlutterReady = () => {
+      isWebViewInFlutter = true;
+      setIsWebViewInFlutterState(true);
+    };
     eventListeners.push({
       name: "flutterInAppWebViewPlatformReady",
-      listner: () => {
-        isWebViewInFlutter = true;
-        setIsWebViewInFlutterState(true);
-      },
+      listner: handleFlutterReady,
     });
 
     // Flutter에서 logininfo 업데이트를 요청할 때, 호출됩니다.
@@ -78,6 +78,9 @@ export default () => {
     eventListeners.forEach(({ name, listner }) =>
       window.addEventListener(name, listner)
     );
+    // iOS에서 리스너 등록 전에 발생한 이벤트도 처리합니다.
+    if (window.taxiFlutterReady) handleFlutterReady();
+
     return () =>
       eventListeners.forEach(({ name, listner }) =>
         window.removeEventListener(name, listner)
