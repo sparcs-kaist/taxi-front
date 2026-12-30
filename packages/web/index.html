@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko">
   <head>
+    <script>
+      // iOS에서는 React가 마운트되기 전에 WebView 준비 이벤트가 발생할 수 있습니다.
+      if (navigator.userAgent.toLowerCase().includes("taxi-app-webview/ios")) {
+        window.addEventListener(
+          "flutterInAppWebViewPlatformReady",
+          () => {
+            window.taxiFlutterReady = true;
+          },
+          { once: true }
+        );
+      }
+    </script>
     <!-- Google Tag Manager -->
     <script>
       (function (w, d, s, l, i) {
