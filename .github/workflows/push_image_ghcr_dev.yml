@@ -1,14 +1,12 @@
 name: Push Dev Image to GHCR
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches: [dev]
   workflow_dispatch:
 
 jobs:
   build-and-push:
-    if: github.event.pull_request.merged == true
     name: Build and Push
     runs-on: ubuntu-latest
     permissions:
